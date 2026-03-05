@@ -1,0 +1,259 @@
+{% extends "common.html" %}
+    {% block title %} Ojaoba {% endblock title %}
+    {% block content %}
+    {% load static %}
+    {% load humanize %}
+
+    <div class="container-fluid">
+
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active carp">
+      
+    </div>
+    <div class="carousel-item cars">
+      
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<section class=''>
+    <div  class="Big-sec1">
+        <p>Our categories</p>
+        <h5>Premium Makeup Collection</h5>
+    </div>
+    <div class='Big-sec2'>
+        <a href="{% url "products" %}" class='big-sec-div-1'>
+            <div class= 'sec-2'>
+
+            </div>
+            <h5 class= 'sec-div-cat'>Face</h5>
+            <p>Explore Now!</p>
+        </a>
+        <a href="{% url "products" %}" class="big-sec-div-1">
+            <div class='sec-2-x'>
+            </div>
+            <h5 class="sec-div-cat">Lips</h5>
+            <p>Explore Now!</p>
+        </a>
+        <a href="{% url "products" %}" class="big-sec-div-1">
+            <div class='sec-2-y'>
+            </div>
+            <h5 class= "sec-div-cat">Eye</h5>
+            <p>Explore Now!</p>
+        </a>
+
+
+    </div>
+</section>     
+
+
+
+
+
+<div class="sec-3">
+    <iframe width="756" height="600" autoplay loop src="https://www.youtube.com/embed/dGk-MnI0PZA" title="Finally, A Makeup Tutorial For My Brown Skin!" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</div> 
+
+
+
+{% comment %} <section class=''>
+    <div class='Big-sec2'>
+        <a href="{% url "products" %}" class='big-sec-div-1'>
+            <div class= 'sec-2'>
+
+            </div>
+            <h5 class= 'sec-div-cat'>Face</h5>
+            <p>Explore Now!</p>
+        </a>
+        <a href="{% url "products" %}" class="big-sec-div-1">
+            <div class='sec-2-x'>
+            </div>
+            <h5 class="sec-div-cat">Lips</h5>
+            <p>Explore Now!</p>
+        </a>
+        <a href="{% url "products" %}" class="big-sec-div-1">
+            <div class='sec-2-y'>
+            </div>
+            <h5 class= "sec-div-cat">Eye</h5>
+            <p>Explore Now!</p>
+        </a>
+
+
+    </div>
+</section>      {% endcomment %}
+
+
+
+<section class=" container shop-section-1 border-0">
+    <div class="shop-color">
+        <a href="{% url 'products' %}" class="shop-all ">
+        <h3 class="text-end my-5 fw-lg under-shop">
+            Shop all</h3>
+    </a>
+    </div>
+    
+
+        <div class=" container row g-5" >
+            {% for product in products %}
+            <div class="col-md-3 new-card">
+                <div class="card h-60 shadow-sm border-0 product-card">
+
+                    <a href="{% url 'get-product' product.id %}" class="text-decoration-none text-dark">
+                        {% if product.images.all %}
+                            <img class="card-img-top product-img"
+                                src="{{ product.images.all.first.image.url }}"
+                                alt="{{ product.title }}">
+                        {% endif %}
+                    </a>
+
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">
+                            {{ product.title|title }}
+                        </h6>
+
+                        <p class="card-text small text-muted">
+                            {{ product.description|truncatewords:"5" }}
+                        </p>
+
+                        <p class="mb-1">
+                            <span class="fw-semibold">${{ product.price|intcomma }}</span>
+                        </p>
+
+                        <small class="text-muted mb-2">
+                            {{ product.category|title }}
+                        </small>
+
+                        <p><b>Last Updated</b>:</i> {{product.updated_at|naturalday|title}}</p>
+
+                        <button class="btn btn-pink w-100 mt-auto add-to-cart">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+    {% endfor %}
+</div>
+
+        </div>
+</section>
+
+
+{% comment %} <section class="big-sec-3">
+        <div class='Big-sec4'>
+            <a href="{% url "products" %}" class='big-sec-div-1'>
+                <div class= 'sec-4'>
+
+                </div>
+                <h5 class= 'sec-div-cat-4'>Face</h5>
+                <p>Explore Now!</p>
+            </a>
+            <a href="{% url "products" %}" class="big-sec-div-1">
+                <div class='sec-4-x'>
+                </div>
+                <h5 class="sec-div-cat">Lips</h5>
+                <p>Explore Now!</p>
+            </a>
+            <a href="{% url "products" %}" class="big-sec-div-1">
+                <div class='sec-4-y'>
+                </div>
+                <h5 class= "sec-div-cat-4">Eye</h5>
+                <p>Explore Now!</p>
+            </a>
+        </div>
+    
+        <div class='Big-sec2'>
+            <a href="{% url "products" %}" class='big-sec-div-1'>
+                <div class= 'sec-4'>
+
+                </div>
+                <h5 class= 'sec-div-cat-4'>Face</h5>
+                <p>Explore Now!</p>
+            </a>
+            <a href="{% url "products" %}" class="big-sec-div-1">
+                <div class='sec-4-x'>
+                </div>
+                <h5 class="sec-div-cat-4">Lips</h5>
+                <p>Explore Now!</p>
+            </a>
+            <a href="{% url "products" %}" class="big-sec-div-1">
+                <div class='sec-2-y'>
+                </div>
+                <h5 class= "sec-div-cat-4">Eye</h5>
+                <p>Explore Now!</p>
+            </a>
+        </div>
+</section> {% endcomment %}
+{% comment %} <section class="big-sec-3 py-5">
+    <div class="container categories-grid">
+        <!-- Using Bootstrap grid for perfect 2×3 layout -->
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Row 1 -->
+            <div class="col-6 col-md-4">
+                <a href="{% url 'products' %}?category=face" class="big-sec-div-3 text-decoration-none category-card">
+                    <div class="sec-4"></div>
+                    <h5 class="sec-div-cat-4 mt-3">Face</h5>
+                    <p class="small text-muted">Explore Now!</p>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <a href="{% url 'products' %}?category=lips" class="big-sec-div-3 text-decoration-none category-card">
+                    <div class="sec-4-x"></div>
+                    <h5 class="sec-div-cat-4 mt-3">Lips</h5>
+                    <p class="small text-muted">Explore Now!</p>
+                </a>
+            </div>
+
+            <!-- Top-right = Best Selling Item (highlighted) -->
+            <div class="col-3 col-md-4">
+                <a href="{% url 'products' %}?category=eye&sort=best-selling" class="big-sec-div-3 best-seller-card text-decoration-none position-relative category-card">
+                    <div class="sec-4-y"></div>
+                    <!-- Optional badge/ribbon for best seller -->
+                    <span class="best-seller-badge">Best Seller</span>
+                    <h5 class="sec-div-cat-4 mt-3">Eye</h5>
+                    <p class="small text-muted">Explore Now!</p>
+                </a>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="col-6 col-md-4">
+                <a href="{% url 'products' %}?category=face" class="big-sec-div-1 text-decoration-none category-card">
+                    <div class="sec-4"></div>
+                    <h5 class="sec-div-cat-4 mt-3">Face</h5>
+                    <p class="small text-muted">Explore Now!</p>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <a href="{% url 'products' %}?category=eye&sort=best-selling" class="big-sec-div-1 best-seller-card text-decoration-none position-relative category-card">
+                    <div class="sec-4-y"></div>
+                    <!-- Optional badge/ribbon for best seller -->
+                    <span class="best-seller-badge">Best Seller</span>
+                    <h5 class="sec-div-cat-4 mt-3">Eye</h5>
+                    <p class="small text-muted">Explore Now!</p>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 ">
+                <a href="{% url 'products' %}?category=eye" class="big-sec-div-1 text-decoration-none category-card">
+                    <div class="sec-4-y "></div>
+                    <h5 class="sec-div-cat-4 mt-3">Eye</h5>
+                    <p class="small text-muted">Explore Now!</p>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section> {% endcomment %}
+    {% endblock content %}

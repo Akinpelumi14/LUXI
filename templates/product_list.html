@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+</head>
+<body>
+
+<h1>Products</h1>
+
+{% for product in products %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <h3>{{ product.name }}</h3>
+        <p>Price: ${{ product.price }}</p>
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" width="150">
+        {% endif %}
+
+        <br><br>
+        <a href="{% url 'add_to_cart' product.id %}">
+            <button>Add to Cart</button>
+        </a>
+    </div>
+{% endfor %}
+
+<a href="{% url 'view_cart' %}">View Cart</a>
+
+</body>
+</html>

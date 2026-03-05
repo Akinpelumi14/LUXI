@@ -1,0 +1,232 @@
+{% extends "common.html" %}
+ {% block title %} {{product.title}} {% endblock title %}
+    {% block content %}
+    {% load static %}
+    {% load humanize %}
+
+{% comment %} <div class="container my-4 side">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-9">  <!-- 70% center -->
+            <div class="card card border-0 p-3 overflow-hidden">
+
+                <div class="row g-4 align-items-start">
+
+                    <!-- IMAGE COLUMN -->
+                    <div class="col-md-4">
+                        {% if product.images.all %}
+                            <img class="img-fluid w-100 rounded mb-2"
+                                 src="{{product.images.all.first.image.url}}"
+                                 alt="{{product.title}}">
+
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                {% for imageObj in product.images.all %}
+                                    <img src="{{imageObj.image.url}}"
+                                         alt="{{product.title}}"
+                                         class="img-thumbnail"
+                                         style="width:80px;height:80px;">
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <a href="{% url 'add-image' product.id %}"
+                           class="btn btn-sm btn-dark w-100">
+                           Upload Image
+                        </a>
+                    </div>
+
+                    <!-- CONTENT COLUMN -->
+                    <div class="col-md-8 pt-5">
+                        <h5 class="card-title">{{product.title|title}}</h5>
+                        <p class="card-text fw-bold fs-5">{{product.description}}</p>
+                        
+                        <p>#{{product.price|intcomma}}</p>
+                        <hr class="w-100 my-2">
+                        <p><b><i>Last updated:</i></b> {{product.updated_at|naturalday|title}}</p>
+
+                        {% if product.features.all %}
+                            <h4>Features</h4>
+                            <ul>
+                                {% for prodFeature in product.features.all %}
+                                    <li>
+                                        <b><i>{{prodFeature.label}} :</i></b>
+                                        {{prodFeature.value}}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        <a href="{% url 'add-feature' product.id %}" class="btn btn-sm btn-dark">Add Features</a>
+                        {% for prodFeature in product.features.all %}
+    <a href="{% url 'edit-feature' prodFeature.id %}" class="btn btn-sm btn-dark">Edit</a>
+{% endfor %}
+
+
+
+                        <div class="my-3 d-flex gap-2 flex-wrap">
+                            <a href="#" class="btn btn-sm btn-dark">Add to cart</a>
+                            <a href="{% url 'edit-product' product.id %}" class="btn btn-sm btn-dark">Edit Product</a>
+
+                            <!-- Button trigger modal -->
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#delete_{{product.id}}">Delete Product</button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="delete_{{product.id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Delete {{product.title}}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <a href="{% url "delete-product" product.id %}" class="btn btn-sm btn-danger">Delete</a>
+                    </div>
+                    </div>
+                </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div> {% endcomment %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="card shadow-sm border-0 p-4">
+        <div class="row g-4">
+
+          <!-- IMAGES -->
+          <div class="col-md-4">
+            {% if product.images.exists %}
+              <img src="{{ product.images.first.image.url }}"
+                   class="img-fluid rounded mb-3 w-100">
+
+              <div class="d-flex flex-wrap gap-2 mb-2">
+    {% for imageObj in product.images.all %}
+        <div class="position-relative image-wrapper">
+    <img src="{{ imageObj.image.url }}"
+         class="img-thumbnail"
+         style="width:80px;height:80px;">
+
+    <form method="post"
+          action="{% url 'delete-image' imageObj.id %}"
+          class="delete-btn">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm">✕</button>
+    </form>
+</div>
+
+    {% endfor %}
+</div>
+            {% endif %}
+
+            {% if request.user.is_staff or request.user.is_super or request.user == product.created_by %}
+            <a href="{% url 'add-image' product.id %}"
+               class="btn btn-outline-dark btn-sm w-100 mt-3">
+              Upload Image
+            </a>
+            {% endif %}
+          </div>
+          
+
+          <!-- PRODUCT INFO -->
+          <div class="col-md-8">
+            <h3 class="fw-bold">{{ product.title }}</h3>
+<p class="text-muted">{{ product.description }}</p>
+
+<h4 class="text-danger fw-bold mb-4">
+$ {{ product.price|intcomma }}
+</h4>
+
+            <hr class='line'>
+            <div class= " m-5 features">
+                <div>
+                    <p> <i class="bi bi-brush-fill fon"></i>FINELY MILLED </p>
+                    <p><i class="fa-solid fa-cookie fon"></i>Airbrushed finish</p>
+                    <p> <i class="bi bi-fire fon"></i>sensitive skin safe</p>
+                </div>
+                <div>
+                    <p><i class="fa-brands fa-pied-piper-hat fon"></i>Vegan</p>
+                    <p><i class="fa-solid fa-khanda fon bi-fire"></i>Talc-free</p>
+                    <p><i class="fa-solid fa-clover fon"></i>SOOTHING</p>
+                </div>
+            </div>
+
+
+            <!-- FEATURES -->
+            <div class="d-flex justify-content-between align-items-center">
+              {% comment %} <h5>Features</h5>
+              <a href="{% url 'add-feature' product.id %}"
+                 class="btn btn-sm btn-outline-dark">+ Add</a>
+            </div> {% endcomment %}
+
+            
+            {% if product.features.exists %}
+              <ul class="list-group mt-2">
+                {% for feature in product.features.all %}
+                  <li class="list-group-item d-flex justify-content-between">
+                    <span><strong>{{ feature.label }}:</strong> {{feature.value }}</span>
+                    <div class="btn-group btn-group-sm">
+                      <a href="{% url 'edit-feature' product.id feature.id %}"
+                         class="btn btn-outline-secondary">Edit</a>
+                      <a href="{% url 'delete-feature' feature.id %}"
+                         class="btn btn-outline-danger">Delete</a>
+                    </div>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            <hr>
+
+            <!-- PRODUCT ACTIONS -->
+            <div class="d-flex gap-2">
+                <a href="#" class="btn btn-sm btn-dark">Add to cart</a>
+
+                {% if request.user.is_staff or request.user.is_super or request.user == product.created_by %}
+
+              <a href="{% url 'edit-product' product.id %}"
+                 class="btn btn-dark btn-sm">Edit Product</a>
+
+                 
+              <!-- Button trigger modal -->
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#delete_{{product.id}}">Delete Product</button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="delete_{{product.id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Confirm delete</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <b>DELETE</b> {{product.title}}
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <a href="{% url "delete-product" product.id %}" class="btn btn-sm btn-danger">Delete</a>
+                    </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+    {% endblock %}
